@@ -1,0 +1,4 @@
+legacy/
+dist/
+coverage/
+pnpm-lock.yaml

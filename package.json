@@ -1,21 +1,27 @@
 {
-  "name": "timer",
-  "version": "0.1.0",
-  "description": "A static timer application",
-  "main": "app.js",
-  "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
-  },
-  "author": "Clark Hinchcliff",
+  "name": "cycle-timer",
+  "private": true,
+  "description": "A countdown timer web component. A rebuild of Tron Timer (2015).",
   "license": "MIT",
-  "dependencies": {
-    "express": "^4.13.3",
-    "gulp": "^3.9.0",
-    "jade": "^1.11.0"
+  "type": "module",
+  "packageManager": "pnpm@10.34.9",
+  "engines": {
+    "node": "26.x"
+  },
+  "scripts": {
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
   },
   "devDependencies": {
-    "gulp": "^3.9.0",
-    "gulp-sass": "^2.0.4",
-    "gulp-sourcemaps": "^1.6.0"
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.16.0",
+    "eslint-config-prettier": "^10.1.9",
+    "prettier": "^3.10.1",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.74.0",
+    "vitest": "^5.1.2"
   }
 }

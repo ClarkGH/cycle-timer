@@ -1,0 +1,133 @@
+$background: black;
+$foreground: #E6FFFF;
+
+$size:2em;
+$transition-time:0.3s;
+
+@font-face {
+  font-family: "Tr2n";
+  src: url(../fonts/tr2n/Tr2n.ttf);
+}
+
+body {
+  background-color: black;
+}
+
+h1 {
+  font-family: "Tr2n";
+  font-size: 4em;
+  font-weight: bold;
+  color: #6FC3DF;
+  text-align: center;
+}
+
+p {
+  display: inline;
+}
+
+.knobBox {
+  position: relative;
+  width: 350px;
+  margin: auto;
+}
+
+.secondBox {
+  position: absolute;
+  margin: 1em 5em 5em 1.5em;
+}
+
+.minuteBox {
+  position: absolute;
+  margin: 5.7em 0em 0em 6.2em;
+}
+
+.centerBox {
+  position: absolute;
+  margin: 9em 0em 0em 8.4em;
+
+  text-align: center;
+}
+
+#minute {
+  font-family: "Tr2n";
+  font-size: 3.5em;
+  font-weight: bold;
+  color: #6FC3DF;
+}
+
+.buttonBox {
+  position: relative;
+  margin: auto;
+  width: 300px;
+  top: 22em;
+}
+
+.play {
+  position: absolute;
+  margin: .2em 0em 0em 8em;
+  width: 0; 
+  height: 0; 
+  border-top: $size solid transparent;
+  border-bottom: $size solid transparent; 
+  border-left: ($size*1.7) solid $foreground;
+  z-index:1;
+}
+
+.pause {
+  position: absolute;
+  margin: 0.2em 0em 0em 8em;
+  opacity:1;
+  width:($size);
+  height:($size*1.9);
+  background: $foreground;
+  border-left:($size*0.4) solid $foreground;
+  box-shadow:inset ($size*0.6) 0 0 0 $background;
+}
+
+.takeMinute {
+  position: absolute;
+  margin: 3.5em 0em 0em 15em; 
+  background-color: #E6FFFF;
+  width: 4em;
+  height: 1em;
+  border-radius: 4px;
+  content:"";
+}
+
+.addMinute:after {
+  position: absolute;
+  margin: 0.5em 0em 0em 15em;
+  background-color: #E6FFFF;
+  width: 4em;
+  height: 1em;
+  border-radius: 4px;
+  content:"";
+}
+
+.addMinute:before {
+  position: absolute;
+  margin: -1em 0em 0em 16.5em;
+  background-color: #E6FFFF;
+  width: 1em;
+  height: 4em;
+  border-radius: 4px;
+  content:"";
+}
+
+.reset{
+  width: 3.25em;
+  height: 3.25em;
+  margin: 0em 0em 0em 0em;
+  border: solid 0.5em #E6FFFF;
+  border-radius: 2em;
+}
+.reset::before{
+  position: absolute;
+  margin: -0.9em 0em 0em 1.125em;
+  width: 0.5em;
+  height: 2em;
+  border-right: solid 0.375em #000;
+  border-left: solid 0.375em #000;
+  background-color: #E6FFFF;
+  content: '';
+}
