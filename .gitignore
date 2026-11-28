@@ -1,3 +1,14 @@
-node_modules
-jQuery-Knob
-src
+node_modules/
+dist/
+coverage/
+*.tsbuildinfo
+.eslintcache
+
+# Playwright
+/test-results/
+/playwright-report/
+
+# Local notes and spikes
+.claude/*
+
+.DS_Store
