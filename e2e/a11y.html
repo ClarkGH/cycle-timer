@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Accessibility fixture</title>
+    <script type="module" src="/src/cycle-timer.ts"></script>
+    <!-- ?theme=dark or ?theme=light applies a portfolio theme. -->
+    <script type="module">
+      import { COLOR_NAMES, PORTFOLIO_THEMES } from "/src/themes.ts";
+      const name = new URLSearchParams(location.search).get("theme");
+      const theme = PORTFOLIO_THEMES[name];
+      if (theme) {
+        for (const color of COLOR_NAMES) {
+          document.body.style.setProperty(
+            `--cycle-timer-${color}`,
+            theme[color],
+          );
+        }
+        document.body.style.background = theme.bg;
+      }
+    </script>
+  </head>
+  <body>
+    <main>
+      <h1>Accessibility fixture</h1>
+      <cycle-timer duration="65"></cycle-timer>
+    </main>
+  </body>
+</html>

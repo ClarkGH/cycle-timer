@@ -5,8 +5,19 @@ import { defineConfig, globalIgnores } from "eslint/config";
 import tseslint from "typescript-eslint";
 
 export default defineConfig([
-  globalIgnores(["dist/**", "coverage/**", "legacy/**", ".claude/**"]),
+  globalIgnores([
+    "dist/**",
+    "coverage/**",
+    "legacy/**",
+    ".claude/**",
+    "test-results/**",
+  ]),
   js.configs.recommended,
+  {
+    // Build scripts run in Node.
+    files: ["scripts/**/*.mjs"],
+    languageOptions: { globals: { process: "readonly", console: "readonly" } },
+  },
   {
     files: ["**/*.ts"],
     extends: [tseslint.configs.recommendedTypeChecked],

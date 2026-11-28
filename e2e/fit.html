@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Fit fixture</title>
+    <!-- No TR2N here: the test adds it, so the same page checks the
+         fallback font too. -->
+    <script type="module" src="/src/cycle-timer.ts"></script>
+  </head>
+  <body>
+    <!-- The widest value at each size step. Digits are fixed-width boxes,
+         so width depends only on how many characters show. -->
+    <cycle-timer data-case="minutes" duration="3599"></cycle-timer>
+    <cycle-timer data-case="hours" duration="35999"></cycle-timer>
+    <cycle-timer data-case="long-hours" duration="86399"></cycle-timer>
+    <cycle-timer data-case="last-minute" duration="59"></cycle-timer>
+    <!-- For the motion spec: one "− 1 min" away from the last minute. -->
+    <cycle-timer data-case="collapse" duration="65"></cycle-timer>
+  </body>
+</html>

@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Cycle Timer (dev)</title>
+    <!-- Dev page only: the portfolio declares its own subset of TR2N. -->
+    <style>
+      @font-face {
+        font-family: "Tr2n";
+        src: url("/legacy/public/fonts/tr2n/Tr2n.ttf") format("truetype");
+        font-display: swap;
+      }
+      body {
+        margin: 0;
+        padding: 24px;
+        background: #15151a;
+        color: #eee;
+        font-family: system-ui, sans-serif;
+      }
+      .row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 24px;
+        align-items: flex-start;
+      }
+      cycle-timer {
+        flex: 1 1 320px;
+      }
+    </style>
+    <script type="module" src="/src/cycle-timer.ts"></script>
+  </head>
+  <body>
+    <h1>Cycle Timer (dev)</h1>
+    <p>
+      Theme:
+      <button type="button" data-theme="">Cycle</button>
+      <button type="button" data-theme="dark">Portfolio dark</button>
+      <button type="button" data-theme="light">Portfolio light</button>
+    </p>
+    <script type="module">
+      import { COLOR_NAMES, PORTFOLIO_THEMES } from "/src/themes.ts";
+      document.addEventListener("click", (event) => {
+        const name = event.target.closest?.("[data-theme]")?.dataset.theme;
+        if (name === undefined) return;
+        for (const color of COLOR_NAMES) {
+          const value = name ? PORTFOLIO_THEMES[name][color] : "";
+          document.body.style.setProperty(`--cycle-timer-${color}`, value);
+        }
+        document.body.style.background =
+          name === "light" ? "#ecebf2" : name === "dark" ? "#1c1a33" : "";
+        document.body.style.color = name === "light" ? "#1f1c36" : "";
+      });
+    </script>
+    <div class="row">
+      <cycle-timer></cycle-timer>
+      <cycle-timer duration="65"></cycle-timer>
+      <cycle-timer duration="3605"></cycle-timer>
+    </div>
+  </body>
+</html>
